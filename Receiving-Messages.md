@@ -20,8 +20,18 @@ The requirements of the message handler can be found on the [[Message Handler]] 
 
 You can use an existing function, or declare one inside the `message.setHandler` call.
 
+## Example
+
 ```lua
-function someFunction(msg, isLocal) end
-message.setHandler("someMessage", someFunction)
-message.setHandler("someMessage", function(msg, isLocal) end)
+function init()
+  message.setHandler("foo", someFunction)
+  message.setHandler("alt", someFunction)
+  message.setHandler("bar", function(msg, isLocal)
+    sb.logInfo("Received %s message '%s'.", isLocal and "local" or "remote", msg)
+  end)
+end
+
+function someFunction(msg, isLocal)
+  sb.logInfo("Received message '%s' in 'someFunction'.", msg)
+end
 ```
