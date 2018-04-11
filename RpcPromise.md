@@ -2,6 +2,8 @@ The `RpcPromise` object keeps track of your request (message), and will update i
 
 The reason we work with promises in entity messages is that we can't expect a response immediately, especially when sending messages across the network to other clients (or the server).
 
+When working with promises, it's important not to freeze up your code, waiting for a response. You can accomplish this by checking your promise(s) once every `update` call, until a promise finishes.
+
 ## Functions
 
 #### `• promise:finished()`
