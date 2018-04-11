@@ -36,4 +36,35 @@ The function returns an `RpcPromise` object that can be used to receive the resp
 
 You can use a [PromiseKeeper](Promise-Keeper), or [keep track of the promises yourself](RpcPromise).
 
+> Never busy-wait for a response (i.e. `while not promise:finished() do end`! This will freeze up your script (and possibly your entire game) until the promise finishes.
+
 If your message doesn't expect a response, you may still want to use the promise to ensure the message has been handled. If you don't care about this, you can ignore the return value.
+
+## Example
+
+When `sendMessage` is called, it will send the message `"multiply"` to the player. The promise is stored and checked each frame in the `update` function. Once finished, the result will be used to log a message and the promise is discarded.
+
+```lua
+local promise
+
+function update()
+  -- Wait for promise to finish without freezing this script up by busy-waiting.
+  if promise and promise:finished() then
+    if promise:succeeded() then
+      sb.logInfo("5 * 10 = %s", promise:result())
+    else
+      sb.logWarn("Couldn't multiply 5 by 10")
+    end
+    promise = nil
+  end
+end
+
+-- You'd have to call this at some point (not on init!)
+function sendMessage()
+  local id = entity.id()
+  promise = world.sendEntityMessage(id, "multiply", 5, 10)
+end
+
+```
+
+We now have a problem; if we want to multiply various values, it's hard to keep track of which response belongs to which message. You can figure out how to solve this on your own, but the [PromiseKeeper](promise-keeper) offers a solution out of the box.
