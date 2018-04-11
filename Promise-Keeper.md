@@ -16,6 +16,8 @@ require "/scripts/messageutil.lua"
 
 Creates and returns a new PromiseKeeper. You'll generally only need one.
 
+By requiring the `messageutil` script, a global PromiseKeeper named `promises` is made for you. This means for most use cases you won't need to create a new PromiseKeeper.
+
 All functions from now on should be called on this object, by using `:` instead of `.`.  
 See [Programming in Lua : 16 - Object-Oriented Programming](https://www.lua.org/pil/16.html) if you don't know what this does.
 
@@ -69,12 +71,7 @@ If there are unhandled but finished promises (usually a result of not calling `p
 ```lua
 require "/scripts/messageutil.lua"
 
-local promiseKeeper;
-
--- Create the promise keeper object.
-function init()
-  promiseKeeper = PromiseKeeper.new()
-end
+local promiseKeeper = promises -- We use the promise keeper created by requiring messageutil.
 
 -- Update the promise keeper periodically.
 function update()
