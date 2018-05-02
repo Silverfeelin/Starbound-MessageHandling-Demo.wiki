@@ -6,7 +6,7 @@ When working with promises, it's important not to freeze up your code waiting fo
 
 ## Local messages
 
-When a message is sent locally, the message will be immediately. Unlike remote messages, this means your code won't continue until the message handler finishes. The function `promise:finished()` will return true immediately.
+When a message is sent locally, the message will be handled immediately. Unlike remote messages, this means your code won't continue until the message handler finishes. The function `promise:finished()` will return true immediately.
 
 This means that for local messaging (see [localHandler](https://github.com/Silverfeelin/Starbound-MessageHandling-Demo/wiki/Helpful-Functions#-localhandlerfunc)) there's no need to poll the RpcPromise object.
 
