@@ -1,4 +1,4 @@
-To send messages to yourself or other entities, use `world.sendEntityMessage`. These messages are asynchronous, meaning the result of the message will be available at a later time.
+To send messages to yourself or other entities, use `world.sendEntityMessage`. These messages are asynchronous, meaning the result of the message will be available at a later time. Local messages are synchronous, for more information see [[RpcPromise]].
 
 As per the documentation, messages shouldn't be sent on init as things are still being initialized at that point.
 
