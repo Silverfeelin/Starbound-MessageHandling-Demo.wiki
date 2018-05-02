@@ -33,11 +33,11 @@ world.sendEntityMessage(entityId, messageType, { foo = "bar" })
 
 * **return value**
 
-The function returns an `RpcPromise` object that can be used to receive the response at a later time. Because the message is asynchronous, simply checking the result after sending the message won't work.
+The function returns an `RpcPromise` object that can be used to receive the response at a later time. If the message is handled asynchronously, simply checking the result after sending the message won't work.
 
 You can use a [PromiseKeeper](Promise-Keeper), or [keep track of the promises yourself](RpcPromise).
 
-> Never busy-wait for a response (i.e. `while not promise:finished() do end`! This will freeze up your script (and possibly your entire game) until the promise finishes.
+> Never busy-wait for a response if you're not absolutely certain the message is only handled locally (i.e. `while not promise:finished() do end`! This will freeze up your script (and possibly your entire game) until the promise finishes.
 
 If your message doesn't expect a response, you may still want to use the promise to ensure the message has been handled. If you don't care about this, you can ignore the return value.
 
