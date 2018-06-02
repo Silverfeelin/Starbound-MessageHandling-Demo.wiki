@@ -14,6 +14,9 @@ require "/scripts/messageutil.lua"
 
 #### `• PromiseKeeper.new()`
 
+<details>
+<summary><b>Description</b></summary>
+
 Creates and returns a new PromiseKeeper. You'll generally only need one.
 
 By requiring the `messageutil` script, a global PromiseKeeper named `promises` is made for you. This means for most use cases you won't need to create a new PromiseKeeper.
@@ -21,25 +24,39 @@ By requiring the `messageutil` script, a global PromiseKeeper named `promises` i
 All functions from now on should be called on this object, by using `:` instead of `.`.  
 See [Programming in Lua : 16 - Object-Oriented Programming](https://www.lua.org/pil/16.html) if you don't know what this does.
 
-#### Return value
+</details>
+<details>
+<summary><b>Return value</b></summary>
 
 Empty PromiseKeeper object.
+
+</details>
 
 ---
 
 #### `• PromiseKeeper:update()`
 
+<details>
+<summary><b>Description</b></summary>
+
 Updates the promise keeper, handling any finished promises. The promise keeper will automatically clean up finished promises and call the `onSuccess` or `onError` callback (see [PromiseKeeper:add](#-promisekeeperaddpromise-onsuccess-onerror)).
 
 You'll generally want to update the promise keeper inside your `update` function.
+
+</details>
 
 ---
 
 #### `• PromiseKeeper:add(promise, onSuccess, onError)`
 
+<details>
+<summary><b>Description</b></summary>
+
 Adds a new `RpcPromise` to keep track of. The `onSuccess` and `onError` will fire after the promise has finished, based on the promise result.
 
-#### Arguments
+</details>
+<details>
+<summary><b>Arguments</b></summary>
 
 * **promise**
 
@@ -53,16 +70,25 @@ Function to call when the promise has finished and succeeded. The results of the
 
 Function to call when the promise has finished due to an error. The error message is passed to the `onError` function.
 
+</details>
+
 ---
 
 #### `• PromiseKeeper:empty()`
 
+<details>
+<summary><b>Description</b></summary>
+
 Checks if the PromiseKeeper is holding any unfinished `RpcPromise`.
 
-#### Return Value
+</details>
+<details>
+<summary><b>Return value</b></summary>
 
 True if the PromiseKeeper has no pending `RpcPromise` objects, false otherwise.
 If there are unhandled but finished promises (usually a result of not calling `promiseKeeper:update()` in a timely manner), this will still return false.
+
+</details>
 
 ---
 
@@ -98,7 +124,7 @@ function askMultiply(a, b)
       onMultiply(a, b, answer)
     end,
     function(err) -- onError
-      onMultiplyFailed(a, b, answer)
+      onMultiplyFailed(a, b, err)
     end
   )
 end
